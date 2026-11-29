@@ -86,7 +86,7 @@ src/
 docs/
 ├─ ARCHITECTURE.md             # 구조, 데이터, AI 제공자, API, 기술 스택
 ├─ CONVENTIONS.md              # 코드, 커밋, 브랜치 규칙
-├─ DESIGN.md                   # 색상, 레이아웃, 문구, 접근성
+├─ DESIGN.md                   # 색상, 화면 규칙, 문구, 접근성
 └─ DEVELOPMENT.md              # 명령어, 환경 변수
 AGENTS.md                      # 작업 규칙, 상황별로 읽을 문서 안내
 CLAUDE.md                      # 프로젝트 범위

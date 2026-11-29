@@ -73,6 +73,6 @@ pnpm format      # Prettier
 - [CLAUDE.md](./CLAUDE.md): 프로젝트 범위
 - [AGENTS.md](./AGENTS.md): AI 에이전트의 작업 규칙, 상황별로 읽을 문서 안내
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md): 폴더 구조, 데이터, AI 제공자, API, 기술 스택
-- [docs/DESIGN.md](./docs/DESIGN.md): 색상, 레이아웃, 문구, 접근성
+- [docs/DESIGN.md](./docs/DESIGN.md): 색상, 화면 규칙, 문구, 접근성
 - [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md): 명령어, 환경 변수
 - [docs/CONVENTIONS.md](./docs/CONVENTIONS.md): 코드, 커밋, 브랜치 규칙
