@@ -98,7 +98,7 @@ src/
 | 검증 | zod |
 | 상태 관리 | React state + 커스텀 훅. 전역 상태 라이브러리는 필요할 때 확인 후 도입 |
 | 저장 | localStorage (`shared/lib/storage.ts`를 통해서만 접근) |
-| 토스트 | sonner (생김새는 `unstyled`로 끄고 디자인 토큰으로 그린다) |
+| 토스트 | sonner. 종류, 닫기 버튼, 타이머, 포커스 복원은 sonner 기능을 쓰고, 생김새만 `Toaster`에서 디자인 토큰으로 정한다 |
 | 테스트 | **Jest** + React Testing Library (`next/jest`) |
 | 린트·포맷 | ESLint + Prettier (import 순서는 `eslint-plugin-import-x`) |
 | 패키지 매니저 | pnpm |
@@ -106,4 +106,4 @@ src/
 | 방문 통계 | Vercel Web Analytics (`@vercel/analytics`) |
 
 - 토스트 id는 다시 쓰지 않는다. 닫히는 중인 토스트와 id가 겹치면 새 토스트까지 사라지기 때문이다.
-- sonner는 토스트에서 포커스가 빠지면 들어오기 직전 요소로 되돌린다. 다른 곳으로 옮길 때는 먼저 `blur()`해서 그 복원을 끝낸다.
+- 토스트 안의 버튼으로 토스트를 닫을 때는 먼저 `blur()`한다. 버튼이 그냥 사라지면 sonner가 토스트에 들어오기 전 자리로 포커스를 돌려주지 못하기 때문이다.

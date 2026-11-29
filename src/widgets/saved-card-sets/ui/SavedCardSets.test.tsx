@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { toast } from "sonner";
 
@@ -9,8 +9,7 @@ import {
   readRawCardSets,
   saveCardSet,
 } from "@/entities/word-card/model/savedCardSets";
-import { TOAST_AUTO_CLOSE_MS } from "@/shared/ui/Toast";
-import { Toaster } from "@/shared/ui/Toaster";
+import { TOAST_AUTO_CLOSE_MS, Toaster } from "@/shared/ui/Toaster";
 
 const [SHORT, IDIOM] = DEMO_ARTICLES.map(({ cardSet }) => cardSet);
 const GERMAN = { ...SHORT, id: "german", title: "Guten Morgen", language: "독일어", isDemo: false };
@@ -285,29 +284,7 @@ describe("SavedCardSets", () => {
     expect(getToaster()).toHaveTextContent("앗, 카드를 지우지 못했어요");
   });
 
-  it("지우지 못한 안내를 키보드로 닫으면, 닫기 버튼이 사라지기 전에 그 세트의 제목으로 포커스를 돌려준다", async () => {
-    const user = userEvent.setup();
-    saveCardSet(SHORT);
-    saveCardSet(IDIOM);
-    renderPage();
-    failSaving();
-
-    await user.click(screen.getByRole("button", { name: `${SHORT.title} 삭제` }));
-    const closeButton = within(getToaster()).getByRole("button", { name: "닫기" });
-    act(() => {
-      closeButton.focus();
-    });
-    await user.keyboard("{Enter}");
-
-    expect(closeButton).toBeInTheDocument();
-    const title = screen.getByRole("button", { name: `${SHORT.title}…` });
-    expect(title).toHaveFocus();
-
-    await waitFor(() => expect(closeButton).not.toBeInTheDocument());
-    expect(title).toHaveFocus();
-  });
-
-  it("닫을 때 포커스가 토스트 밖에 있으면 포커스를 옮기지 않는다", async () => {
+  it("지우지 못한 안내를 키보드로 닫으면 토스트에 들어오기 전 자리로 포커스를 돌려준다", async () => {
     const user = userEvent.setup();
     saveCardSet(SHORT);
     saveCardSet(IDIOM);
@@ -316,9 +293,13 @@ describe("SavedCardSets", () => {
 
     const deleteButton = screen.getByRole("button", { name: `${SHORT.title} 삭제` });
     await user.click(deleteButton);
-    // 마우스로 눌러도 버튼에 포커스를 주지 않는 브라우저(Safari)를 흉내 낸다
-    fireEvent.click(within(getToaster()).getByRole("button", { name: "닫기" }));
+    const closeButton = within(getToaster()).getByRole("button", { name: "닫기" });
+    act(() => {
+      closeButton.focus();
+    });
+    await user.keyboard("{Enter}");
 
+    await waitFor(() => expect(closeButton).not.toBeInTheDocument());
     expect(deleteButton).toHaveFocus();
   });
 
