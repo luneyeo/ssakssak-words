@@ -83,7 +83,7 @@ cardSets.map((set) =>
 적용: `**/*.test.{ts,tsx}`, `jest.config.ts`, `jest.setup.ts`
 
 - Jest + React Testing Library만 쓴다. Vitest 등 다른 러너 설치 금지.
-- 설정: `next/jest`, `jsdom` 환경, `jest.setup.ts`에서 `@testing-library/jest-dom`, `moduleNameMapper`에 `@/` 별칭.
+- 설정: `next/jest`, `jsdom` 환경, `jest.setup.ts`에서 `@testing-library/jest-dom`과 jsdom에 없는 브라우저 API(sonner가 쓰는 포인터 캡처 등), `moduleNameMapper`에 `@/` 별칭.
 - API 라우트 등 서버 환경이 필요한 테스트는 파일 맨 위에 `@jest-environment node`를 적는다.
 - 테스트 파일은 대상 옆에 `*.test.ts(x)`로 둔다.
 - 단위 테스트 필수: 순수 함수(`shared/lib/text.ts`, `shared/lib/storage.ts`, `ai/postprocess.ts`), zod 스키마, mock 제공자

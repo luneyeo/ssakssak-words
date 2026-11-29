@@ -9,7 +9,7 @@ AI 에이전트용 구조·데이터·API·기술 스택 명세. 어떤 장을 �
 ```
 src/
 ├─ app/                        # Next.js 라우트. views를 불러 내보내기만 한다
-│  ├─ layout.tsx               # 모든 페이지 공통 SiteHeader + <main> 여백
+│  ├─ layout.tsx               # 모든 페이지 공통 SiteHeader + <main> 여백 + Toaster
 │  ├─ page.tsx                 # views/home
 │  ├─ cards/page.tsx           # views/cards (+ metadata)
 │  └─ api/cards/route.ts       # POST: 단어 카드 생성 (선택된 AI 제공자 호출)
@@ -27,14 +27,14 @@ src/
 │  └─ saved-card-sets/
 │     ├─ model/
 │     │  ├─ useLanguageFilter.ts    # 언어별 탭 목록, 고른 언어로 세트 거르기
-│     │  └─ useFocusAfterDelete.ts  # 지운 뒤 가까운 세트 제목(없으면 페이지 제목)으로 포커스
+│     │  └─ useFocusAfterDelete.ts  # 지운 뒤 가까운 세트 제목(없으면 페이지 제목)으로, 지우지 못한 안내를 닫으면 그 세트 제목으로 포커스
 │     └─ ui/
 │        ├─ SavedCardSets.tsx  # 제목, 언어별 탭, 세트 목록 조립
 │        ├─ SavedCardSetItem.tsx
 │        └─ CardsHero.tsx      # 모아보기 제목 + 모은 문장·단어 수
 ├─ features/                   # 사용자 행동
 │  ├─ delete-card-set/         # 카드 세트 지우기
-│  │  └─ model/useDeleteCardSet.ts  # 확인 창, 결과 안내 토스트 상태, 지운 뒤 콜백
+│  │  └─ model/useDeleteCardSet.ts  # 확인 창, 결과 안내 토스트, 지운 뒤·안내를 닫은 뒤 포커스 콜백
 │  └─ generate-cards/          # 카드 만들기 (직접 입력, 예시 글 고르기)
 │     ├─ model/useGenerateCards.ts
 │     └─ ui/
@@ -78,7 +78,7 @@ src/
    ├─ icons/                   # 모든 SVG 아이콘. 한 파일에 하나, index.ts로 한 번에 내보냄
    ├─ styles/
    │  └─ globals.css           # 디자인 토큰, 전역 스타일 (layout.tsx에서 불러옴)
-   ├─ ui/                      # Button, Textarea, Select, Spinner, Chip, ErrorNotice, StatusNotice, Tabs, Toast, PageHero(페이지 제목·설명) 등 공용 UI
+   ├─ ui/                      # Button, Textarea, Select, Spinner, Chip, ErrorNotice, StatusNotice, Tabs, Toast(토스트 띄우기), Toaster(토스트 자리), PageHero(페이지 제목·설명) 등 공용 UI
    └─ lib/
       ├─ storage.ts            # localStorage 래퍼
       ├─ text.ts               # 하이라이트용 텍스트 유틸
@@ -222,3 +222,4 @@ README.md                      # 프로젝트 소개, 실행 방법
 | 패키지 매니저 | pnpm |
 | 배포 | Vercel (Hobby 플랜) |
 | 방문 통계 | Vercel Web Analytics (`@vercel/analytics`) |
+| 토스트 | sonner. 쌓기·타이머·스와이프·알림 영역을 맡기고, 생김새는 `unstyled`로 끄고 디자인 토큰으로 직접 그린다. sonner는 토스트에서 포커스가 빠지면 들어오기 직전 요소로 되돌리므로, 다른 곳으로 옮길 때는 먼저 `blur()`해서 그 복원을 끝낸다 |
