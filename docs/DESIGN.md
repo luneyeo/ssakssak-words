@@ -4,11 +4,11 @@ AI 에이전트용 디자인 규칙. 어떤 장을 읽을지는 `AGENTS.md`를 �
 
 ## 1. 콘셉트와 색상
 
-적용: `src/**/*.tsx`, `src/app/globals.css`
+적용: `src/**/*.tsx`, `src/shared/styles/globals.css`
 
 - 콘셉트: **"싹싹 쓸어 담은 깨끗한 책상"**. 군더더기 없이 깔끔하고, 상쾌하고, 친근한 느낌.
 - 여백을 넉넉히 두고, 강조는 민트 한 가지 색으로만 한다.
-- 색상 값은 `src/app/globals.css`의 `@theme`이 원본이다. 컴포넌트에서는 **토큰 이름으로만** 쓰고, hex 값을 직접 쓰지 않는다.
+- 색상 값은 `src/shared/styles/globals.css`의 `@theme`이 원본이다. 컴포넌트에서는 **토큰 이름으로만** 쓰고, hex 값을 직접 쓰지 않는다.
 
 | 토큰 | 용도 |
 |---|---|
@@ -24,7 +24,7 @@ AI 에이전트용 디자인 규칙. 어떤 장을 읽을지는 `AGENTS.md`를 �
 
 ## 2. 타이포그래피와 형태
 
-적용: `src/**/*.tsx`, `src/app/globals.css`
+적용: `src/**/*.tsx`, `src/shared/styles/globals.css`
 
 - 폰트: **Pretendard** (한글·영문 공통), 대체 폰트는 `system-ui, sans-serif`
 - 본문: 16px / 행간 1.6
@@ -36,7 +36,7 @@ AI 에이전트용 디자인 규칙. 어떤 장을 읽을지는 `AGENTS.md`를 �
 
 ## 3. 레이아웃과 단어 카드
 
-적용: `src/app/**/*.tsx`, `src/features/word-card/components/**`
+적용: `src/app/**/*.tsx`, `src/views/**/*.tsx`, `src/widgets/**/*.tsx`, `src/features/generate-cards/ui/**`, `src/entities/word-card/ui/**`
 
 - 모바일 우선, 콘텐츠 최대 너비 `max-w-3xl`, 가운데 정렬
 - 카드 그리드: 모바일 1열 → `sm` 2열 → `lg` 3열
