@@ -77,7 +77,7 @@ reviews:
   pre_merge_checks:
     title:
       mode: warning
-      requirements: "'[브랜치명] 내용' 형식으로 씁니다. 브랜치명은 '종류/#이슈번호'(종류: feat, fix, refactor, style, test, docs, chore)이고, 내용은 한국어로 명사로 끝냅니다. 예: '[chore/#1] GitHub Actions CI와 PR 템플릿 추가'"
+      requirements: "'[브랜치명] 내용' 형식으로 씁니다. 브랜치명은 '종류/#이슈번호'(종류: feat, fix, refactor, style, test, docs, chore)이되 맨 앞 글자만 대문자로 씁니다(chore/#1 → Chore/#1). 내용은 한국어로 명사로 끝냅니다. 예: '[Chore/#1] GitHub Actions CI와 PR 템플릿 추가'"
 
   tools:
     # 문서와 문구가 한국어라 맞지 않는 지적이 많아 끈다
