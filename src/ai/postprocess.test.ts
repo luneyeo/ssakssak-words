@@ -38,6 +38,19 @@ describe("postprocessCards", () => {
     expect(postprocessCards({ cards })).toEqual(uniqueCards.slice(0, MAX_WORDS));
   });
 
+  it("철자를 고친 형태는 앞뒤 공백만 지우고 남긴다", () => {
+    const card = createCard({ word: "toghter", lemma: "together", correctedWord: " together " });
+    expect(postprocessCards({ cards: [card] })).toEqual([{ ...card, correctedWord: "together" }]);
+  });
+
+  it.each([
+    ["비어 있으면", "  "],
+    ["대소문자만 다르면", "Runs"],
+  ])("고친 형태가 %s 지운다", (_, correctedWord) => {
+    const card = createCard();
+    expect(postprocessCards({ cards: [{ ...card, correctedWord }] })).toEqual([card]);
+  });
+
   it.each([
     ["객체가 아닌 응답", "not json"],
     ["cards가 없는 응답", {}],

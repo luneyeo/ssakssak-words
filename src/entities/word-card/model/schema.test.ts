@@ -44,6 +44,12 @@ describe("generatedCardSchema", () => {
     },
   );
 
+  it("correctedWord는 있어도 없어도 된다", () => {
+    const typoCard = { ...CARD, word: "toghter", lemma: "together", correctedWord: "together" };
+    expect(generatedCardSchema.safeParse(CARD).success).toBe(true);
+    expect(generatedCardSchema.parse(typoCard)).toHaveProperty("correctedWord", "together");
+  });
+
   it("id는 서버 응답에 남기지 않는다", () => {
     expect(generatedCardSchema.parse(CARD)).not.toHaveProperty("id");
   });

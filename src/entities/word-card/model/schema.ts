@@ -18,6 +18,8 @@ export const partOfSpeechSchema = z.enum([
 export const generatedCardSchema = z.object({
   word: z.string().min(1).describe("원문에 등장한 형태"),
   lemma: z.string().min(1).describe("사전 기본형"),
+  // 빈 문자열로 답해도 응답 전체를 버리지 않도록 min(1)을 두지 않고, 후처리에서 지운다
+  correctedWord: z.string().optional().describe("word가 철자 오류일 때만, 고친 형태"),
   meaning: z.string().min(1).describe("문맥상 한국어 뜻"),
   partOfSpeech: partOfSpeechSchema,
   context: z.string().min(1).describe("원문 문장 그대로"),
