@@ -13,8 +13,12 @@ type ToastCloseDetail = {
   hasFocus: boolean;
 };
 
+export type ToastId = string | number;
+
 type ToastOptions = {
-  id: string;
+  // 닫히는 중인 토스트와 id가 겹치면 새 토스트까지 함께 사라지므로,
+  // id는 매번 새로 받고 앞 토스트는 닫아서 바꾼다
+  replaceId?: ToastId;
 };
 
 type ErrorToastOptions = ToastOptions & {
@@ -26,12 +30,18 @@ type ToastProps = {
   onClose?: (event: MouseEvent<HTMLButtonElement>) => void;
 };
 
-export function showToast(message: string, { id }: ToastOptions) {
-  toast.custom(() => <Toast message={message} />, { id });
+export function showToast(message: string, { replaceId }: ToastOptions = {}): ToastId {
+  if (replaceId !== undefined) toast.dismiss(replaceId);
+  return toast.custom(() => <Toast message={message} />);
 }
 
-export function showErrorToast(message: string, { id, onClose }: ErrorToastOptions) {
-  function handleClose(event: MouseEvent<HTMLButtonElement>) {
+export function showErrorToast(
+  message: string,
+  { replaceId, onClose }: ErrorToastOptions,
+): ToastId {
+  if (replaceId !== undefined) toast.dismiss(replaceId);
+
+  function handleClose(event: MouseEvent<HTMLButtonElement>, id: ToastId) {
     const button = event.currentTarget;
     const hasFocus = button === document.activeElement;
     if (hasFocus) button.blur();
@@ -40,10 +50,10 @@ export function showErrorToast(message: string, { id, onClose }: ErrorToastOptio
   }
 
   // 실패 안내는 사용자가 읽고 다시 시도할 수 있도록 직접 닫을 때까지 남겨 둔다
-  toast.custom(() => <Toast message={message} onClose={handleClose} />, {
-    id,
-    duration: Infinity,
-  });
+  return toast.custom(
+    (id) => <Toast message={message} onClose={(event) => handleClose(event, id)} />,
+    { duration: Infinity },
+  );
 }
 
 function Toast({ message, onClose }: ToastProps) {

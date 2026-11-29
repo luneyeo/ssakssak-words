@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { toast } from "sonner";
 
 import { SavedCardSets } from "@/widgets/saved-card-sets/ui/SavedCardSets";
 import { DEMO_ARTICLES } from "@/entities/word-card/config/demoArticles";
@@ -44,6 +45,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  // sonner는 토스트를 전역에 보관해서, 닫지 않으면 다음 테스트의 Toaster에도 나타난다
+  toast.dismiss();
   jest.useRealTimers();
   jest.restoreAllMocks();
 });
@@ -245,6 +248,41 @@ describe("SavedCardSets", () => {
 
     await user.click(within(toaster).getByRole("button", { name: "닫기" }));
     await waitFor(() => expect(toaster).not.toHaveTextContent("앗, 카드를 지우지 못했어요"));
+  });
+
+  it("앞 안내가 사라지는 중에 다시 지워도 새 안내는 사라지지 않는다", async () => {
+    jest.useFakeTimers();
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    saveCardSet(SHORT);
+    saveCardSet(IDIOM);
+    renderPage();
+
+    await user.click(screen.getByRole("button", { name: `${IDIOM.title} 삭제` }));
+    act(() => {
+      jest.advanceTimersByTime(TOAST_AUTO_CLOSE_MS);
+    });
+    failSaving();
+    await user.click(screen.getByRole("button", { name: `${SHORT.title} 삭제` }));
+    act(() => {
+      jest.advanceTimersByTime(TOAST_AUTO_CLOSE_MS);
+    });
+
+    expect(getToaster()).toHaveTextContent("앗, 카드를 지우지 못했어요");
+  });
+
+  it("연달아 지우면 안내가 쌓이지 않고 마지막 결과 하나만 남는다", async () => {
+    jest.useFakeTimers();
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    saveCardSet(SHORT);
+    saveCardSet(IDIOM);
+    renderPage();
+
+    await user.click(screen.getByRole("button", { name: `${IDIOM.title} 삭제` }));
+    failSaving();
+    await user.click(screen.getByRole("button", { name: `${SHORT.title} 삭제` }));
+
+    await waitFor(() => expect(getToaster()).not.toHaveTextContent("카드를 지웠어요"));
+    expect(getToaster()).toHaveTextContent("앗, 카드를 지우지 못했어요");
   });
 
   it("지우지 못한 안내를 키보드로 닫으면, 닫기 버튼이 사라지기 전에 그 세트의 제목으로 포커스를 돌려준다", async () => {
