@@ -5,7 +5,7 @@ import { SavedWordsLink } from "@/widgets/site-header/ui/SavedWordsLink";
 
 export function SiteHeader() {
   return (
-    <header className="flex items-center justify-between gap-4">
+    <header className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-5 pt-7">
       <Link href="/" className={"rounded-control flex items-center gap-2.5"}>
         <span
           aria-hidden="true"

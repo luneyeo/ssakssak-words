@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
 import "@/shared/styles/globals.css";
+import { SiteHeader } from "@/widgets/site-header/ui/SiteHeader";
 
 export const metadata: Metadata = {
   title: "싹싹단어",
@@ -19,7 +20,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="ko" className="motion-safe:scroll-smooth" data-scroll-behavior="smooth">
       <body className="font-sans antialiased">
-        {children}
+        <SiteHeader />
+        <main className="mx-auto w-full max-w-3xl px-5 pb-24">{children}</main>
         <Analytics />
       </body>
     </html>
