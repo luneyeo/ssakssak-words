@@ -4,6 +4,7 @@ export type WordCard = {
   id: string;
   word: string;
   lemma: string;
+  correctedWord?: string;
   meaning: string;
   partOfSpeech: PartOfSpeech;
   context: string;

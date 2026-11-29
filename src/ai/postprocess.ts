@@ -11,7 +11,15 @@ export function postprocessCards(response: unknown): GeneratedCard[] {
     throw new CardGenerationError("PARSE_ERROR");
   }
 
-  return dedupeByLemma(result.data.cards).slice(0, MAX_WORDS);
+  return dedupeByLemma(result.data.cards.map(dropNoopCorrection)).slice(0, MAX_WORDS);
+}
+
+// 고친 형태가 비었거나 대소문자만 다르면 철자 오류가 아니므로, 화면에 "철자 확인"이 뜨지 않게 지운다
+function dropNoopCorrection(card: GeneratedCard): GeneratedCard {
+  const { correctedWord, ...rest } = card;
+  const corrected = correctedWord?.trim() ?? "";
+  if (corrected === "" || corrected.toLowerCase() === card.word.toLowerCase()) return rest;
+  return { ...rest, correctedWord: corrected };
 }
 
 export async function generateValidCards(

@@ -63,4 +63,35 @@ describe("WordCard", () => {
     renderCard();
     expect(screen.getByText("gave up", { selector: "mark" })).toBeInTheDocument();
   });
+
+  describe("철자 오류 단어", () => {
+    const TYPO_CARD = {
+      word: "toghter",
+      lemma: "together",
+      correctedWord: "together",
+      context: "We worked toghter.",
+    };
+
+    it("앞면에 철자 확인과 고친 형태를 보여 주고, 같은 기본형은 다시 보여 주지 않는다", () => {
+      const button = renderCard(TYPO_CARD);
+
+      expect(button).toHaveAccessibleName(/toghter.*철자 확인.*together/);
+      expect(screen.queryByText(/기본형/)).not.toBeInTheDocument();
+    });
+
+    it("고친 형태와 기본형이 다르면 기본형도 보여 준다", () => {
+      renderCard({ ...TYPO_CARD, word: "runnning", lemma: "run", correctedWord: "running" });
+
+      expect(screen.getByText("running")).toBeInTheDocument();
+      expect(screen.getByText("기본형 run")).toBeInTheDocument();
+    });
+
+    it("뒷면 하이라이트에서 철자 확인이 필요하다고 알린다", () => {
+      renderCard(TYPO_CARD);
+
+      expect(screen.getByText(/toghter/, { selector: "mark" })).toHaveTextContent(
+        "toghter (철자 확인: together)",
+      );
+    });
+  });
 });

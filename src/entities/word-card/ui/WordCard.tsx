@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Chip } from "@/shared/ui/Chip";
 import { FlipIcon } from "@/shared/icons";
+import { CardHeadword } from "@/entities/word-card/ui/CardHeadword";
 import { HighlightedText } from "@/entities/word-card/ui/HighlightedText";
 import type { WordCard as WordCardData } from "@/entities/word-card/model/types";
 import { cn } from "@/shared/lib/cn";
@@ -47,14 +48,7 @@ export function WordCard({ card, elementId }: WordCardProps) {
             isFlipped && "motion-reduce:opacity-0",
           )}
         >
-          <span className="flex flex-col gap-1.5">
-            <span className="text-[30px] leading-tight font-extrabold tracking-tight wrap-break-word">
-              {card.word}
-            </span>
-            {card.lemma !== card.word && (
-              <span className="text-text-muted text-sm">기본형 {card.lemma}</span>
-            )}
-          </span>
+          <CardHeadword card={card} />
           <span className={TOP_ROW_CLASSES}>
             <Chip>{card.partOfSpeech}</Chip>
             <FlipIcon className="text-text-muted/70 size-4.5" />

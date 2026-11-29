@@ -4,12 +4,13 @@ import { cn } from "@/shared/lib/cn";
 
 type ChipProps = {
   children: ReactNode;
-  variant?: "default" | "inverse";
+  variant?: "default" | "inverse" | "typo";
 };
 
 const VARIANT_CLASSES = {
   default: "bg-primary-soft text-primary-strong",
   inverse: "bg-primary-strong text-surface",
+  typo: "bg-typo-soft text-typo-strong",
 };
 
 export function Chip({ children, variant = "default" }: ChipProps) {

@@ -11,6 +11,7 @@ it("AI에 보낼 카드 응답 스키마를 만든다", () => {
           properties: {
             word: { type: "string", description: "원문에 등장한 형태" },
             lemma: { type: "string", description: "사전 기본형" },
+            correctedWord: { type: "string", description: "word가 철자 오류일 때만, 고친 형태" },
             meaning: { type: "string", description: "문맥상 한국어 뜻" },
             partOfSpeech: {
               type: "string",
