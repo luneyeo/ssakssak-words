@@ -10,10 +10,9 @@ export function useLanguageFilter(cardSets: CardSet[]) {
   const [selectedLanguage, setSelectedLanguage] = useState(ALL_LANGUAGES);
 
   const tabItems = createTabItems(cardSets);
-  // 고른 언어의 세트를 모두 지우면 그 탭이 사라지므로 전체로 돌아간다
-  const activeLanguage = tabItems.some((item) => item.value === selectedLanguage)
-    ? selectedLanguage
-    : ALL_LANGUAGES;
+  const hasSelectedTab = tabItems.some((item) => item.value === selectedLanguage);
+  if (!hasSelectedTab) setSelectedLanguage(ALL_LANGUAGES);
+  const activeLanguage = hasSelectedTab ? selectedLanguage : ALL_LANGUAGES;
   const visibleCardSets =
     activeLanguage === ALL_LANGUAGES
       ? cardSets
