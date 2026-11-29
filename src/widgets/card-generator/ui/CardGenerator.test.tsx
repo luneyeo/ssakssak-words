@@ -34,7 +34,7 @@ function getCards() {
   return within(screen.getByRole("region", { name: "단어 카드" })).getAllByRole("button");
 }
 
-// 개수만 강조 색으로 감싸 문구가 여러 요소로 나뉘므로, 글자 단위가 아니라 전체 내용으로 확인한다
+// 화면 문구는 개수만 강조 색으로 감싸 여러 요소로 나뉘므로, 화면 낭독기 안내 영역으로 확인한다
 async function waitForSuccessMessage(count: number) {
   await waitFor(() =>
     expect(screen.getByRole("status")).toHaveTextContent(`단어 ${count}개를 싹싹 담았어요!`),
@@ -66,10 +66,9 @@ afterEach(() => {
 });
 
 describe("처음 화면", () => {
-  it("빈 상태를 안내한다", () => {
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "아직 담은 단어가 없어요. 글을 붙여넣어 보세요!",
-    );
+  it("빈 상태를 보여 주고, 화면 낭독기에는 아무것도 알리지 않는다", () => {
+    expect(screen.getByText("아직 담은 단어가 없어요. 글을 붙여넣어 보세요!")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 });
 
@@ -105,7 +104,8 @@ describe("직접 입력", () => {
     fetchMock.mockReturnValue(new Promise((resolve) => (resolveFetch = resolve)));
 
     await submitText();
-    expect(screen.getByRole("status")).toHaveTextContent("단어를 싹싹 쓸어 담는 중이에요…");
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent("단어를 싹싹 쓸어 담는 중이에요…");
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/cards",
       expect.objectContaining({
@@ -115,7 +115,8 @@ describe("직접 입력", () => {
     );
 
     await act(async () => resolveFetch(mockResponse({ cards: [CARD], provider: "mock" })));
-    expect(screen.getByRole("status")).toHaveTextContent("단어 1개를 싹싹 담았어요!");
+    expect(screen.getByRole("status")).toBe(status);
+    expect(status).toHaveTextContent("단어 1개를 싹싹 담았어요!");
     expect(screen.getByText("데모 모드")).toBeInTheDocument();
     expect(getCards()).toHaveLength(1);
   });
@@ -128,14 +129,24 @@ describe("직접 입력", () => {
     expect(screen.queryByText("데모 모드")).not.toBeInTheDocument();
   });
 
-  it("담을 단어가 없으면 안내한다", async () => {
+  it("담을 단어가 없으면 안내하고, mock 결과면 데모 모드 배지도 보여 준다", async () => {
     fetchMock.mockResolvedValue(mockResponse({ cards: [], provider: "mock" }));
     await submitText("I am in it.");
 
     expect(
       await screen.findByRole("heading", { name: "이 글에서는 담을 단어를 찾지 못했어요" }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("이 글에서는 담을 단어를 찾지 못했어요");
+    expect(screen.getByText("데모 모드")).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "단어 카드" })).not.toBeInTheDocument();
+  });
+
+  it("mock이 아닌 빈 결과에는 데모 모드 배지를 보여 주지 않는다", async () => {
+    fetchMock.mockResolvedValue(mockResponse({ cards: [], provider: "gemini" }));
+    await submitText("I am in it.");
+
+    await screen.findByRole("heading", { name: "이 글에서는 담을 단어를 찾지 못했어요" });
+    expect(screen.queryByText("데모 모드")).not.toBeInTheDocument();
   });
 
   it("담을 단어가 없을 때 언어 선택이나 입력창으로 바로 옮겨 갈 수 있다", async () => {

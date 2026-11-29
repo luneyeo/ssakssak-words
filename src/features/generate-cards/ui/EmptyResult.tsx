@@ -13,7 +13,6 @@ export function EmptyResult({ onPickLanguage, onNewText }: EmptyResultProps) {
 
   return (
     <section
-      role="status"
       aria-labelledby={titleId}
       className="bg-surface border-text-muted/30 flex flex-col items-center rounded-3xl border-[1.5px] border-dashed px-6 py-14 text-center"
     >

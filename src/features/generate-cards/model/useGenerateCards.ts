@@ -8,6 +8,7 @@ import type { GenerateCardsInput } from "@/ai/types";
 
 type SettledState =
   | { status: "success"; cardSet: CardSet; isDemoMode: boolean }
+  | { status: "empty"; isDemoMode: boolean }
   | { status: "error"; message: string }
   // 서버까지 닿지 못한 경우라, 서버가 정한 문구 대신 연결을 확인하라고 안내한다
   | { status: "requestError" };
@@ -76,11 +77,10 @@ async function requestCards(input: GenerateCardsInput, signal: AbortSignal): Pro
     }
 
     const { cards, provider } = cardsApiSuccessSchema.parse(body);
-    return {
-      status: "success",
-      cardSet: createCardSet(input, cards),
-      isDemoMode: provider === "mock",
-    };
+    const isDemoMode = provider === "mock";
+    if (cards.length === 0) return { status: "empty", isDemoMode };
+
+    return { status: "success", cardSet: createCardSet(input, cards), isDemoMode };
   } catch {
     return { status: "error", message: ERROR_DETAILS.AI_ERROR.message };
   }
