@@ -13,7 +13,6 @@ export function CardsHero({ cards, headingRef }: CardsHeroProps) {
 
   return (
     <section className="pt-14 pb-7">
-      {/* 세트를 지운 뒤 포커스를 옮겨 두는 곳이라 Tab 순서에는 넣지 않고 focus 링도 끈다 */}
       <h1
         ref={headingRef}
         tabIndex={-1}
@@ -23,7 +22,7 @@ export function CardsHero({ cards, headingRef }: CardsHeroProps) {
       </h1>
       <p className="text-text-muted mt-3">
         문장 <em className="text-text font-bold not-italic">{cards.length}</em>개에서 단어{" "}
-        <em className="text-primary font-bold not-italic">{wordCount}</em>개를 모았어요.
+        <em className="text-primary-strong font-bold not-italic">{wordCount}</em>개를 모았어요.
       </p>
     </section>
   );
