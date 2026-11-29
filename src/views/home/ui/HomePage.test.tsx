@@ -2,10 +2,17 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { HomePage } from "@/views/home/ui/HomePage";
+import { SiteHeader } from "@/widgets/site-header/ui/SiteHeader";
 
 beforeEach(() => {
   window.localStorage.clear();
-  render(<HomePage />);
+  // 헤더는 레이아웃에 있으므로, 실제 화면처럼 페이지와 함께 그린다
+  render(
+    <>
+      <SiteHeader page="main" />
+      <HomePage />
+    </>,
+  );
 });
 
 describe("HomePage", () => {

@@ -13,7 +13,11 @@ type SettledState =
   | { status: "requestError" }
   // 아래 두 경우는 해결 방법이 달라(내일 다시 / 잠시 후 다시) 화면에서 각자 다른 안내를 보여 준다
   | { status: "rateLimited" }
-  | { status: "busy" };
+  | { status: "busy" }
+  | { status: "empty"; isDemoMode: boolean }
+  | { status: "error"; message: string }
+  // 서버까지 닿지 못한 경우라, 서버가 정한 문구 대신 연결을 확인하라고 안내한다
+  | { status: "requestError" };
 
 export type GenerateCardsState = { status: "idle" } | { status: "loading" } | SettledState;
 
@@ -82,11 +86,10 @@ async function requestCards(input: GenerateCardsInput, signal: AbortSignal): Pro
     }
 
     const { cards, provider } = cardsApiSuccessSchema.parse(body);
-    return {
-      status: "success",
-      cardSet: createCardSet(input, cards),
-      isDemoMode: provider === "mock",
-    };
+    const isDemoMode = provider === "mock";
+    if (cards.length === 0) return { status: "empty", isDemoMode };
+
+    return { status: "success", cardSet: createCardSet(input, cards), isDemoMode };
   } catch {
     return { status: "error", message: ERROR_DETAILS.AI_ERROR.message };
   }

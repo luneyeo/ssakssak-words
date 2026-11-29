@@ -9,7 +9,7 @@ type ChipProps = {
 
 const VARIANT_CLASSES = {
   default: "bg-primary-soft text-primary-strong",
-  inverse: "bg-surface/15 text-surface",
+  inverse: "bg-primary-strong text-surface",
 };
 
 export function Chip({ children, variant = "default" }: ChipProps) {

@@ -107,9 +107,34 @@ README.md                      # 프로젝트 소개, 실행 방법
 - SVG는 컴포넌트 안에 인라인으로 쓰지 않고 `shared/icons`에 아이콘 컴포넌트로 만들어 쓴다. 아이콘은 `className`만 받고 `aria-hidden`을 고정하며, 색은 `currentColor`로 주변 글자색을 따른다.
 - 도메인을 모르는 공통 UI는 `shared/ui`, 유틸은 `shared/lib`에 둔다. `shared`는 다른 레이어와 `ai`를 import하지 않는다.
 - `ai`는 FSD 레이어 밖에 둔다. `ai`는 `entities/word-card`의 타입·스키마·예시 글을 가져다 쓰고, 화면 코드는 `ai/errors.ts`와 `ai/types.ts`만 가져다 쓴다. 제공자(`ai/index.ts`, `ai/providers/*`)는 `server-only`라 화면에서 import하지 않는다.
+- FSD 레이어 순서는 `app` → `views` → `widgets` → `features` → `entities` → `shared`이다. 각 레이어는 자기보다 아래 레이어만 import한다.
+- 한 화면에서만 쓰는 조합은 `widgets/`, 사용자 동작 하나는 `features/<기능>/`, 단어 카드 데이터와 그 표시는 `entities/word-card/`에 둔다.
+- 특정 도메인에 묶이지 않는 UI와 유틸만 `shared/`로 올린다.
+- `ai/`는 서버에서 돌아가는 AI 코드다. 화면 코드는 여기서 `types.ts`와 `errors.ts`만 가져온다.
+
+### entities와 features 나누기
+
+| | `entities/` | `features/` |
+|---|---|---|
+| 담는 것 | 앱이 다루는 **대상** (명사: 단어 카드) | 사용자가 하는 **동작** (동사: 카드 만들기) |
+| 아는 것 | 데이터 모양, 저장 방법, 보여 주는 방법 | 그 동작의 흐름 (입력 → 요청 → 진행 상황 → 결과 안내) |
+| 모르는 것 | 누가, 왜 자기를 쓰는지 | 다른 feature가 있는지 |
+| 예 | `WordCard`, `CardResult`, `schema.ts`, `savedCardSets.ts` | `TextInputForm`, `useGenerateCards`, `EmptyResult` |
+
+새 코드를 어디에 둘지 헷갈리면 아래 순서로 판단한다.
+
+1. 이름이 명사면 entity, 동사면 feature다.
+2. 사용자의 의도 없이도 의미가 있으면 entity다. 특정 동작을 해야 생기는 화면(로딩, "찾지 못했어요" 안내)은 feature다.
+3. 다른 동작에서도 그대로 쓸 수 있으면 entity다. 카드 앞뒷면과 뒤집기는 만들 때든 저장한 카드를 볼 때든 같으므로 entity에 둔다.
+4. 여러 feature와 entity를 화면 블록 하나로 조립하면 둘 다 아니고 `widgets/`다 (`CardGenerator`).
+
+- feature끼리는 서로 import하지 않는다. 함께 쓸 코드가 생기면 entity나 `shared/`로 내린다.
+- 같은 "삭제"라도 저장소에서 지우는 **방법**은 entity(`savedCardSets.ts`), 버튼을 눌러 지우는 **사용자 흐름**은 feature다.
+- 한 화면에서만 쓰는 작은 동작은 widget 안에 둔다(`SavedCardSets`의 세트 삭제). 두 번째 화면에서 쓰게 되면 그때 `features/`로 뺀다.
 
 ## 2. 데이터 타입
 
+적용: `src/entities/word-card/model/types.ts`, `schema.ts`, `src/ai/types.ts`
 적용: `src/entities/word-card/model/types.ts`, `schema.ts`, `src/ai/types.ts`
 
 타입 정의는 위 파일이 원본이다. 코드에 드러나지 않는 의미만 적는다.
@@ -128,10 +153,12 @@ README.md                      # 프로젝트 소개, 실행 방법
 ## 3. AI 제공자
 
 적용: `src/ai/**`
+적용: `src/ai/**`
 
 ### 공통
 - 모든 제공자는 같은 프롬프트(`prompts.ts`), JSON 스키마(`cardJsonSchema.ts`), 후처리(`postprocess.ts`)를 쓴다.
 - 프롬프트는 `prompts.ts`, 호출 설정은 `providers/*`가 원본이다.
+- JSON 스키마는 `src/entities/word-card/model/schema.ts`의 zod 스키마에서 만들어 한 곳에서만 관리한다.
 - JSON 스키마는 `src/entities/word-card/model/schema.ts`의 zod 스키마에서 만들어 한 곳에서만 관리한다.
 - 스트리밍 없이 응답 한 번으로 받고, 기다리는 동안 스켈레톤 카드를 보여 준다.
 
@@ -145,6 +172,7 @@ README.md                      # 프로젝트 소개, 실행 방법
 
 ## 4. `POST /api/cards`
 
+적용: `src/app/api/**`, `src/ai/errors.ts`, API를 호출하는 화면 코드
 적용: `src/app/api/**`, `src/ai/errors.ts`, API를 호출하는 화면 코드
 
 - 요청: `{ text: string; language: string }`
@@ -166,6 +194,7 @@ README.md                      # 프로젝트 소개, 실행 방법
 ## 5. 예시 글
 
 적용: `src/entities/word-card/config/demoArticles*`
+적용: `src/entities/word-card/config/demoArticles*`
 
 - `demoArticles.ts`에는 영어 예시 글 3개(짧은 문장 / 숙어가 많은 글 / 뉴스 한 단락)와 **손으로 검수한 카드 결과**를 둔다.
 - 예시 글을 고르면 **API를 호출하지 않고** 클라이언트에서 바로 결과를 보여 준다. 입력창에도 예시 글을 채워, 고쳐서 다시 담아 볼 수 있게 한다. 배포 후에도 비용 없이 체험할 수 있게 하기 위해서다.
@@ -184,6 +213,7 @@ README.md                      # 프로젝트 소개, 실행 방법
 | AI | mock 제공자, Google Gemini (`@google/genai`, 무료 티어). **서버에서만** 사용 |
 | 검증 | zod |
 | 상태 관리 | React state + 커스텀 훅 (전역 상태 라이브러리는 필요할 때 확인 후 도입) |
+| 저장 | localStorage (`src/shared/lib/storage.ts`를 통해서만 접근) |
 | 저장 | localStorage (`src/shared/lib/storage.ts`를 통해서만 접근) |
 | 테스트 | **Jest** + React Testing Library (`next/jest`로 설정) |
 | 린트·포맷 | ESLint + Prettier (import 순서는 `eslint-plugin-import-x`로 검사) |
