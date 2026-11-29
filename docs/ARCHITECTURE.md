@@ -20,6 +20,7 @@ src/
 - FSD(Feature-Sliced Design)를 따른다. 레이어 순서는 `app` → `views` → `widgets` → `features` → `entities` → `shared`이고, **자기보다 아래 레이어만** import한다. 같은 레이어의 다른 슬라이스(`features/a` → `features/b`)도 import하지 않는다.
 - FSD의 pages 레이어는 Next.js의 `src/pages`(Pages Router)와 겹치지 않도록 `views`라고 부른다.
 - `app`은 `views`의 페이지를 내보내기만 하고, `metadata`처럼 Next.js가 요구하는 것만 직접 쓴다.
+  - 예외로 공통 `layout.tsx`는 모든 페이지에 들어가는 화면 요소(SiteHeader, Toaster 등)를 직접 조립한다. 페이지마다 같은 요소를 반복해 넣지 않기 위해서다.
 - 슬라이스 안은 `ui`, `model`, `config` 세그먼트로 나누고, `index.ts` barrel 없이 세그먼트 파일을 바로 import한다. 서버 코드가 barrel을 거쳐 클라이언트 컴포넌트까지 불러오지 않게 하기 위해서다.
   - 예외로 `shared/icons`만 barrel을 둔다. 상태 없는 SVG라 어디서 불러도 안전하다.
 - SVG는 `shared/icons`에 아이콘 컴포넌트로 만들어 쓴다. `className`만 받고 `aria-hidden`을 고정하며, 색은 `currentColor`를 따른다.
