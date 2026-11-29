@@ -13,8 +13,8 @@ export function ResultHeader({ state }: ResultHeaderProps) {
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="flex grow flex-wrap items-center gap-3">
         <h2 className="text-[22px] font-extrabold tracking-tight">
-          단어 <em className="text-primary not-italic">{state.cardSet.cards.length}개</em>를 싹싹
-          담았어요!
+          단어 <em className="text-primary-strong not-italic">{state.cardSet.cards.length}개</em>를
+          싹싹 담았어요!
         </h2>
         {state.isDemoMode && <Chip>데모 모드</Chip>}
       </div>
