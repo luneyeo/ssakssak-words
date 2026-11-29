@@ -40,3 +40,9 @@
     line-height: 1.6;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sonner-toaster] [data-sonner-toast] {
+    transition: opacity 200ms !important;
+  }
+}
