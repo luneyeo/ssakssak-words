@@ -13,13 +13,13 @@ AI 에이전트용 디자인 규칙. 어떤 장을 읽을지는 `AGENTS.md`를 �
 | 토큰 | 용도 |
 |---|---|
 | `bg` | 페이지 배경 |
-| `surface` | 카드, 입력창 |
+| `surface` | 카드, 입력창, `primary` 배경 위 본문 |
 | `border` | 테두리, 구분선 |
 | `text` | 본문 |
 | `text-muted` | 보조 텍스트 |
 | `primary` | 버튼, 포인트 |
 | `primary-strong` | 흰 배경 위 강조 텍스트, 버튼 hover |
-| `primary-soft` | 원문 하이라이트 배경, 칩 배경 |
+| `primary-soft` | 원문 하이라이트 배경, 칩 배경, `primary` 배경 위 보조 텍스트 |
 | `danger` | 에러 |
 
 ## 2. 타이포그래피와 형태
@@ -72,4 +72,7 @@ AI 에이전트용 디자인 규칙. 어떤 장을 읽을지는 `AGENTS.md`를 �
 - 카드는 `<button>`으로 만들고, Enter와 Space로 뒤집을 수 있어야 한다.
 - 뒤집힌 상태를 `aria-pressed` 또는 `aria-label`로 알린다.
 - 모든 인터랙션 요소에 눈에 보이는 focus 스타일(`primary` 링)을 준다.
-- 텍스트 대비는 WCAG AA 이상을 지킨다. `primary` 위의 흰 글씨는 굵은 큰 글씨에만 쓰고, 작은 글씨는 `primary-strong`을 쓴다.
+- 텍스트 대비는 WCAG AA 이상을 지킨다.
+  - 흰 배경(`surface`, `bg`) 위의 강조 텍스트는 `primary-strong`을 쓴다.
+  - `primary` 배경 위 본문은 `surface`(5.4:1)를 쓰고, 보조 텍스트는 `primary-soft`(4.6:1)까지만 쓴다. 그보다 옅은 색이나 투명도(`/70` 등)는 쓰지 않는다.
+  - `primary` 색을 바꾸면 위 대비를 다시 확인한다.
