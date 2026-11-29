@@ -31,6 +31,14 @@ function getToaster() {
   return screen.getByRole("region", { name: /^알림/ });
 }
 
+// 자동 닫힘 시점에는 닫히기 시작한 토스트도 퇴장 애니메이션 동안 DOM에 남는다.
+// 퇴장까지 끝날 만큼 넉넉히 보내야 자동으로 닫혔는지 구별할 수 있다
+function passAutoCloseAndExit() {
+  act(() => {
+    jest.advanceTimersByTime(TOAST_AUTO_CLOSE_MS * 2);
+  });
+}
+
 function failSaving() {
   jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
     throw new DOMException("denied", "SecurityError");
@@ -250,9 +258,7 @@ describe("SavedCardSets", () => {
     failSaving();
 
     await user.click(screen.getByRole("button", { name: `${SHORT.title} 삭제` }));
-    act(() => {
-      jest.advanceTimersByTime(TOAST_AUTO_CLOSE_MS);
-    });
+    passAutoCloseAndExit();
 
     const toaster = getToaster();
     expect(toaster).toHaveTextContent("앗, 카드를 지우지 못했어요");
@@ -275,9 +281,7 @@ describe("SavedCardSets", () => {
     });
     failSaving();
     await user.click(screen.getByRole("button", { name: `${SHORT.title} 삭제` }));
-    act(() => {
-      jest.advanceTimersByTime(TOAST_AUTO_CLOSE_MS);
-    });
+    passAutoCloseAndExit();
 
     expect(getToaster()).toHaveTextContent("앗, 카드를 지우지 못했어요");
   });
