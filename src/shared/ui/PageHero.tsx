@@ -8,7 +8,7 @@ type PageHeroProps = {
 
 export function PageHero({ title, description, headingRef }: PageHeroProps) {
   return (
-    <section className="pt-6 py-7">
+    <section className="pt-7 pb-6">
       <h1
         ref={headingRef}
         tabIndex={-1}

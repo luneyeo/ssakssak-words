@@ -76,7 +76,7 @@ src/
    ├─ icons/                   # 모든 SVG 아이콘. 한 파일에 하나, index.ts로 한 번에 내보냄
    ├─ styles/
    │  └─ globals.css           # 디자인 토큰, 전역 스타일 (layout.tsx에서 불러옴)
-   ├─ ui/                      # Button, Textarea, Select, Spinner, Chip, TextLink, ErrorNotice, StatusNotice, Tabs, PageHero(페이지 제목·설명) 등 공용 UI
+   ├─ ui/                      # Button, Textarea, Select, Spinner, Chip, ErrorNotice, StatusNotice, Tabs, PageHero(페이지 제목·설명) 등 공용 UI
    └─ lib/
       ├─ storage.ts            # localStorage 래퍼
       ├─ text.ts               # 하이라이트용 텍스트 유틸
