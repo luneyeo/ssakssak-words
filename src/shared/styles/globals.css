@@ -23,6 +23,39 @@
 
   --radius-card: 16px;
   --radius-control: 12px;
+
+  --animate-toast-in: toast-in 200ms ease-out;
+  /* 동작 줄이기를 켠 사용자에게는 움직임 없이 나타나고 사라지기만 한다 */
+  --animate-fade-in: fade-in 200ms ease-out;
+  /* 길이는 Toast.tsx의 TOAST_EXIT_MS와 맞춘다 */
+  --animate-toast-out: toast-out 200ms ease-in forwards;
+  --animate-fade-out: fade-out 200ms ease-in forwards;
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes toast-out {
+    to {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {

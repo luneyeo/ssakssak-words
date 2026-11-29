@@ -8,7 +8,7 @@ import {
   readRawCardSets,
   saveCardSet,
 } from "@/entities/word-card/model/savedCardSets";
-import { TOAST_AUTO_CLOSE_MS } from "@/shared/ui/Toast";
+import { TOAST_AUTO_CLOSE_MS, TOAST_EXIT_MS } from "@/shared/ui/Toast";
 
 const [SHORT, IDIOM] = DEMO_ARTICLES.map(({ cardSet }) => cardSet);
 const GERMAN = { ...SHORT, id: "german", title: "Guten Morgen", language: "독일어", isDemo: false };
@@ -184,6 +184,12 @@ describe("SavedCardSets", () => {
     act(() => {
       jest.advanceTimersByTime(TOAST_AUTO_CLOSE_MS);
     });
+    // 사라짐 애니메이션이 끝날 때까지는 화면에 남아 있다
+    expect(screen.getByRole("status")).toHaveTextContent("카드를 지웠어요");
+
+    act(() => {
+      jest.advanceTimersByTime(TOAST_EXIT_MS);
+    });
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 
@@ -218,6 +224,9 @@ describe("SavedCardSets", () => {
     expect(screen.getAllByRole("article")).toHaveLength(1);
 
     await user.click(within(status).getByRole("button", { name: "닫기" }));
+    act(() => {
+      jest.advanceTimersByTime(TOAST_EXIT_MS);
+    });
     expect(status).toBeEmptyDOMElement();
   });
 
