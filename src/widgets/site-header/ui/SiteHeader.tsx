@@ -1,14 +1,9 @@
 import Link from "next/link";
 
 import { BucketIcon } from "@/shared/icons";
-import { SavedWordsLink } from "@/widgets/site-header/ui/SavedWordsLink";
-import { AddToWordsLink } from "@/widgets/site-header/ui/AddToWordsLink";
+import { HeaderAction } from "@/widgets/site-header/ui/HeaderAction";
 
-type SiteHeaderProps = {
-  page: "main" | "cards";
-};
-
-export function SiteHeader({ page }: SiteHeaderProps) {
+export function SiteHeader() {
   return (
     <header className="flex items-center justify-between gap-4">
       <Link href="/" className={"rounded-control flex items-center gap-2.5"}>
@@ -20,7 +15,7 @@ export function SiteHeader({ page }: SiteHeaderProps) {
         </span>
         <span className="text-xl font-extrabold tracking-tight">싹싹단어</span>
       </Link>
-      {page === "main" ? <SavedWordsLink /> : <AddToWordsLink />}
+      <HeaderAction />
     </header>
   );
 }

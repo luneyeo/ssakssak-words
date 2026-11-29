@@ -4,12 +4,17 @@ import userEvent from "@testing-library/user-event";
 import { HomePage } from "@/views/home/ui/HomePage";
 import { SiteHeader } from "@/widgets/site-header/ui/SiteHeader";
 
+// 헤더가 현재 경로로 오른쪽 링크를 고르므로, 홈 경로에 있는 것처럼 둔다
+jest.mock("next/navigation", () => ({
+  usePathname: () => "/",
+}));
+
 beforeEach(() => {
   window.localStorage.clear();
   // 헤더는 레이아웃에 있으므로, 실제 화면처럼 페이지와 함께 그린다
   render(
     <>
-      <SiteHeader page="main" />
+      <SiteHeader />
       <HomePage />
     </>,
   );
