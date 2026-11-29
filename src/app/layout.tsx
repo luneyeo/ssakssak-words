@@ -19,9 +19,9 @@ type RootLayoutProps = {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="ko" className="motion-safe:scroll-smooth" data-scroll-behavior="smooth">
-      <body className="font-sans antialiased">
+      <body className="font-sans antialiased mx-auto w-full max-w-3xl ">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-3xl px-5 pb-24">{children}</main>
+        <main className="pb-24">{children}</main>
         <Analytics />
       </body>
     </html>

@@ -12,7 +12,7 @@ AI 에이전트의 작업 규칙과, 상황별로 읽을 문서를 정한다. �
     - API 키에 `NEXT_PUBLIC_` 접두사를 **절대** 붙이지 않는다.
     - 키는 `.env.local`에만 둔다. 셸 설정 파일(`.zshrc` 등)에 `export`하지 않는다.
     - `.env.example`에는 키 이름만 적고 값은 비워 둔다.
-6. **완료 기준**: 작업을 끝내기 전에 `pnpm lint && pnpm typecheck && pnpm test && pnpm build`를 실행하고, 모두 통과한 결과를 보고한다.
+6. **완료 기준**: 작업을 끝내기 전에 `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build`를 실행하고, 모두 통과한 결과를 보고한다.
 7. **커밋은 요청받았을 때만**: 사용자가 요청하기 전에는 커밋하거나 push하지 않는다. 작업이 끝나면 변경을 커밋 전 상태로 두고 보고한다. 커밋을 요청받으면 `docs/CONVENTIONS.md` 5장에 따라 의미 있는 단위로 나눈다.
 8. **추측 금지**: 요구사항이 모호하거나 `AGENTS.md`, `CLAUDE.md`, `docs/`의 문서와 충돌하면 추측하지 말고 질문한다.
 9. **문서 동기화**: 구조, 명령어, 규칙이 바뀌면 `AGENTS.md`, `CLAUDE.md`, `docs/` 중 해당 문서도 함께 수정한다. 문서를 추가하거나 이름을 바꾸면 2장의 표, README의 문서 목록, `.coderabbit.yaml`도 맞춘다.
