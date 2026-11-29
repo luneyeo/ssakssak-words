@@ -9,16 +9,17 @@ AI 에이전트용 구조·데이터·API·기술 스택 명세. 어떤 장을 �
 ```
 src/
 ├─ app/                        # Next.js 라우트. views를 불러 내보내기만 한다
-│  ├─ layout.tsx               # 모든 페이지 공통 <main> 여백
+│  ├─ layout.tsx               # 모든 페이지 공통 SiteHeader + <main> 여백
 │  ├─ page.tsx                 # views/home
 │  ├─ cards/page.tsx           # views/cards (+ metadata)
 │  └─ api/cards/route.ts       # POST: 단어 카드 생성 (선택된 AI 제공자 호출)
 ├─ views/                      # FSD pages 레이어: widgets를 페이지 단위로 조립
-│  ├─ home/ui/HomePage.tsx     # SiteHeader(main) + HomeHero + CardGenerator
-│  └─ cards/ui/CardsPage.tsx   # SiteHeader(cards) + SavedCardSets
+│  ├─ home/ui/HomePage.tsx     # HomeHero + CardGenerator
+│  └─ cards/ui/CardsPage.tsx   # SavedCardSets
 ├─ widgets/                    # features·entities를 화면 블록으로 조립
-│  ├─ site-header/ui/
-│  │  ├─ SiteHeader.tsx        # 로고 + 오른쪽 링크 (page가 main이면 담은 단어, cards면 단어 담으러 가기)
+│  ├─ site-header/ui/          # app/layout.tsx가 모든 페이지 위에 그린다
+│  │  ├─ SiteHeader.tsx        # 로고 + 오른쪽 링크
+│  │  ├─ HeaderAction.tsx      # 현재 경로로 오른쪽 링크 고르기 (/cards면 단어 담으러 가기, 그 외는 담은 단어)
 │  │  ├─ SavedWordsLink.tsx    # "담은 단어" 링크 + 개수 배지
 │  │  └─ AddToWordsLink.tsx    # "단어 담으러 가기" 링크
 │  ├─ home-hero/ui/HomeHero.tsx  # 서비스 소개 제목·설명
@@ -37,7 +38,6 @@ src/
 │     └─ ui/
 │        ├─ TextInputForm.tsx
 │        ├─ DemoArticlePicker.tsx  # "예시로 해보기" 칩 (예시 글로 체험하기)
-│        ├─ GenerateStatus.tsx     # 로딩·결과·빈 상태·에러 문구
 │        ├─ EmptyResult.tsx        # 단어 없음 상태
 │        ├─ RequestErrorNotice.tsx # 요청 실패(연결 실패) 상태 + 다시 시도
 │        ├─ BusyNotice.tsx         # 요청 몰림(TOO_MANY_REQUESTS) 상태 + 다시 시도
