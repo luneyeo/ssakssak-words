@@ -5,7 +5,7 @@ import type { ToastMessage } from "@/shared/ui/Toast";
 
 type UseDeleteCardSetOptions = {
   // 누른 삭제 버튼이 사라지므로, 지운 뒤 포커스를 어디로 옮길지는 화면이 정한다
-  onDeleted: () => void;
+  onDeleted: (id: string) => void;
 };
 
 export function useDeleteCardSet({ onDeleted }: UseDeleteCardSetOptions) {
@@ -20,7 +20,7 @@ export function useDeleteCardSet({ onDeleted }: UseDeleteCardSetOptions) {
       message: isDeleted ? "카드를 지웠어요" : "앗, 카드를 지우지 못했어요",
       isError: !isDeleted,
     }));
-    if (isDeleted) onDeleted();
+    if (isDeleted) onDeleted(id);
   }
 
   function closeToast() {

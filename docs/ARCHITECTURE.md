@@ -25,7 +25,9 @@ src/
 │  ├─ home-hero/ui/HomeHero.tsx  # 서비스 소개 제목·설명
 │  ├─ card-generator/ui/CardGenerator.tsx  # 입력 카드 + 결과 영역, 결과 저장
 │  └─ saved-card-sets/
-│     ├─ model/useLanguageFilter.ts  # 언어별 탭 목록, 고른 언어로 세트 거르기
+│     ├─ model/
+│     │  ├─ useLanguageFilter.ts    # 언어별 탭 목록, 고른 언어로 세트 거르기
+│     │  └─ useFocusAfterDelete.ts  # 지운 뒤 가까운 세트 제목(없으면 페이지 제목)으로 포커스
 │     └─ ui/
 │        ├─ SavedCardSets.tsx  # 제목, 언어별 탭, 세트 목록 조립
 │        ├─ SavedCardSetItem.tsx

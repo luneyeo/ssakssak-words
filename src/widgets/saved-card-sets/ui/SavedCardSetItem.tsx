@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import type { Ref } from "react";
 
 import { Button } from "@/shared/ui/Button";
 import { Chip } from "@/shared/ui/Chip";
@@ -10,10 +11,12 @@ import { cn } from "@/shared/lib/cn";
 
 type SavedCardSetItemProps = {
   cardSet: CardSet;
+  // 다른 세트를 지운 뒤 이 세트로 포커스를 옮길 수 있도록 제목 버튼을 넘긴다
+  toggleRef?: Ref<HTMLButtonElement>;
   onDelete: (id: string) => void;
 };
 
-export function SavedCardSetItem({ cardSet, onDelete }: SavedCardSetItemProps) {
+export function SavedCardSetItem({ cardSet, toggleRef, onDelete }: SavedCardSetItemProps) {
   const [isOpen, setIsOpen] = useState(false);
   const contentId = useId();
   const { id, title, language, sourceText, cards, isDemo, createdAt } = cardSet;
@@ -29,6 +32,7 @@ export function SavedCardSetItem({ cardSet, onDelete }: SavedCardSetItemProps) {
         <div className="min-w-0 grow">
           <h2 className="font-bold wrap-break-word">
             <button
+              ref={toggleRef}
               type="button"
               aria-expanded={isOpen}
               aria-controls={contentId}

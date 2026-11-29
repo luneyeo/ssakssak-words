@@ -130,7 +130,7 @@ describe("SavedCardSets", () => {
     expect(screen.queryByRole("region", { name: "단어 카드" })).not.toBeInTheDocument();
   });
 
-  it("확인하면 해당 세트만 지우고 제목으로 포커스를 옮긴다", async () => {
+  it("확인하면 해당 세트만 지우고 안내한다", async () => {
     const user = userEvent.setup();
     saveCardSet(SHORT);
     saveCardSet(IDIOM);
@@ -141,6 +141,34 @@ describe("SavedCardSets", () => {
     expect(screen.getAllByRole("article")).toHaveLength(1);
     expect(parseCardSets(readRawCardSets())).toEqual([SHORT]);
     expect(screen.getByRole("status")).toHaveTextContent("카드를 지웠어요");
+  });
+
+  // 목록은 최근 순서라 IDIOM이 위, SHORT가 아래에 온다
+  it.each([
+    { case: "맨 위 세트를 지우면 다음 세트 제목으로", deleted: IDIOM, focused: `${SHORT.title}…` },
+    {
+      case: "맨 아래 세트를 지우면 이전 세트 제목으로",
+      deleted: SHORT,
+      focused: `${IDIOM.title}…`,
+    },
+  ])("$case 포커스를 옮긴다", async ({ deleted, focused }) => {
+    const user = userEvent.setup();
+    saveCardSet(SHORT);
+    saveCardSet(IDIOM);
+    render(<SavedCardSets />);
+
+    await user.click(screen.getByRole("button", { name: `${deleted.title} 삭제` }));
+
+    expect(screen.getByRole("button", { name: focused })).toHaveFocus();
+  });
+
+  it("남은 세트가 없으면 페이지 제목으로 포커스를 옮긴다", async () => {
+    const user = userEvent.setup();
+    saveCardSet(SHORT);
+    render(<SavedCardSets />);
+
+    await user.click(screen.getByRole("button", { name: `${SHORT.title} 삭제` }));
+
     expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
   });
 

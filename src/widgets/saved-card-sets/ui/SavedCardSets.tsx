@@ -6,6 +6,7 @@ import { useSavedCards } from "@/entities/word-card/model/useSavedCards";
 import { useDeleteCardSet } from "@/features/delete-card-set/model/useDeleteCardSet";
 import { Tabs } from "@/shared/ui/Tabs";
 import { Toast } from "@/shared/ui/Toast";
+import { useFocusAfterDelete } from "@/widgets/saved-card-sets/model/useFocusAfterDelete";
 import { useLanguageFilter } from "@/widgets/saved-card-sets/model/useLanguageFilter";
 import { CardsHero } from "@/widgets/saved-card-sets/ui/CardsHero";
 import { SavedCardSetItem } from "@/widgets/saved-card-sets/ui/SavedCardSetItem";
@@ -14,8 +15,9 @@ export function SavedCardSets() {
   const { cardSets, isLoaded } = useSavedCards();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const { tabItems, activeLanguage, selectLanguage, visibleCardSets } = useLanguageFilter(cardSets);
+  const { setToggleRef, focusAfterDelete } = useFocusAfterDelete(visibleCardSets, headingRef);
   const { toast, closeToast, deleteWithConfirm } = useDeleteCardSet({
-    onDeleted: () => headingRef.current?.focus(),
+    onDeleted: focusAfterDelete,
   });
 
   return (
@@ -36,7 +38,11 @@ export function SavedCardSets() {
           <ul className="flex flex-col gap-4">
             {visibleCardSets.map((cardSet) => (
               <li key={cardSet.id}>
-                <SavedCardSetItem cardSet={cardSet} onDelete={deleteWithConfirm} />
+                <SavedCardSetItem
+                  cardSet={cardSet}
+                  toggleRef={setToggleRef(cardSet.id)}
+                  onDelete={deleteWithConfirm}
+                />
               </li>
             ))}
           </ul>
