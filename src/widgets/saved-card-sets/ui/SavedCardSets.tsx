@@ -14,7 +14,11 @@ export function SavedCardSets() {
   const { cardSets, isLoaded } = useSavedCards();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const { tabItems, activeLanguage, selectLanguage, visibleCardSets } = useLanguageFilter(cardSets);
-  const { setToggleRef, focusAfterDelete } = useFocusAfterDelete(visibleCardSets, headingRef);
+  const { setToggleRef, focusAfterDelete } = useFocusAfterDelete(
+    cardSets,
+    visibleCardSets,
+    headingRef,
+  );
   const { deleteWithConfirm } = useDeleteCardSet({
     onDeleted: focusAfterDelete,
   });

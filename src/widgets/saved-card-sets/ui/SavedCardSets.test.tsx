@@ -185,6 +185,19 @@ describe("SavedCardSets", () => {
     expect(screen.getByRole("button", { name: focused })).toHaveFocus();
   });
 
+  it("언어 탭의 마지막 세트를 지우면 전체 탭에 남은 세트 제목으로 포커스를 옮긴다", async () => {
+    const user = userEvent.setup();
+    saveCardSet(GERMAN);
+    saveCardSet(SHORT);
+    renderPage();
+
+    await user.click(screen.getByRole("tab", { name: "독일어 1개" }));
+    await user.click(screen.getByRole("button", { name: `${GERMAN.title} 삭제` }));
+
+    expect(screen.getByRole("tab", { name: "전체 1개" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("button", { name: `${SHORT.title}…` })).toHaveFocus();
+  });
+
   it("남은 세트가 없으면 페이지 제목으로 포커스를 옮긴다", async () => {
     const user = userEvent.setup();
     saveCardSet(SHORT);
