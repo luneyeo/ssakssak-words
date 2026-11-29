@@ -253,6 +253,35 @@ describe("에러", () => {
     expect(fetchMock.mock.calls[1][1].body).toBe(fetchMock.mock.calls[0][1].body);
   });
 
+  it("하루 한도에 걸리면 안내하고, 예시 글로 체험하기를 누르면 API 없이 예시 카드를 보여 준다", async () => {
+    fetchMock.mockResolvedValue(
+      mockResponse({ error: { code: "RATE_LIMITED", message: "서버 문구" } }, 429),
+    );
+    const user = await submitText();
+
+    expect(await screen.findByRole("alert")).toHaveAccessibleName("오늘 담을 수 있는 양을 다 썼어요");
+    await user.click(screen.getByRole("button", { name: "예시 글로 체험하기" }));
+
+    await waitForSuccessMessage(5);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(screen.getByLabelText("외국어 글")).toHaveValue("The weather is gorgeous.");
+  });
+
+  it("요청이 몰리면 안내하고, 다시 시도하면 같은 글로 다시 요청한다", async () => {
+    fetchMock.mockResolvedValueOnce(
+      mockResponse({ error: { code: "TOO_MANY_REQUESTS", message: "서버 문구" } }, 429),
+    );
+    const user = await submitText();
+
+    expect(await screen.findByRole("alert")).toHaveAccessibleName("요청이 너무 많아요");
+
+    fetchMock.mockResolvedValueOnce(mockResponse({ cards: [CARD], provider: "gemini" }));
+    await user.click(screen.getByRole("button", { name: "다시 시도" }));
+
+    await waitForSuccessMessage(1);
+    expect(fetchMock.mock.calls[1][1].body).toBe(fetchMock.mock.calls[0][1].body);
+  });
+
   it.each([
     ["형식이 다른 성공 응답", () => Promise.resolve(mockResponse({ cards: [{}] }))],
     ["형식이 다른 에러 응답", () => Promise.resolve(mockResponse("<html>", 500))],

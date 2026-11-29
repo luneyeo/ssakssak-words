@@ -1,10 +1,12 @@
 import { Chip } from "@/shared/ui/Chip";
 import { ErrorNotice } from "@/shared/ui/ErrorNotice";
+import { Spinner } from "@/shared/ui/Spinner";
 import { CardGrid } from "@/entities/word-card/ui/CardGrid";
 import { CardResult } from "@/entities/word-card/ui/CardResult";
 import { WordCardSkeleton } from "@/entities/word-card/ui/WordCardSkeleton";
+import { BusyNotice } from "@/features/generate-cards/ui/BusyNotice";
 import { EmptyResult } from "@/features/generate-cards/ui/EmptyResult";
-import { GenerateStatus } from "@/features/generate-cards/ui/GenerateStatus";
+import { RateLimitNotice } from "@/features/generate-cards/ui/RateLimitNotice";
 import { RequestErrorNotice } from "@/features/generate-cards/ui/RequestErrorNotice";
 import type { GenerateCardsState } from "@/features/generate-cards/model/useGenerateCards";
 import { ResultHeader } from "@/widgets/card-generator/ui/ResultHeader";
@@ -15,6 +17,7 @@ type GenerateResultProps = {
   state: GenerateCardsState;
   hasSaveError: boolean;
   onRetry: () => void;
+  onShowDemo: () => void;
   onPickLanguage: () => void;
   onNewText: () => void;
 };
@@ -22,7 +25,6 @@ type GenerateResultProps = {
 export function GenerateResult(props: GenerateResultProps) {
   return (
     <>
-      {/* 내용을 품은 채 새로 붙는 status는 화면 낭독기가 놓치기 쉬워, 늘 같은 자리에 두고 글자만 바꾼다 */}
       <p role="status" className="sr-only">
         {getAnnouncement(props.state)}
       </p>
@@ -31,7 +33,6 @@ export function GenerateResult(props: GenerateResultProps) {
   );
 }
 
-// 에러는 role="alert" 상자가 직접 알리므로, 두 번 읽히지 않게 여기서는 비워 둔다
 function getAnnouncement(state: GenerateCardsState) {
   switch (state.status) {
     case "loading":
@@ -49,12 +50,21 @@ function ResultContent({
   state,
   hasSaveError,
   onRetry,
+  onShowDemo,
   onPickLanguage,
   onNewText,
 }: GenerateResultProps) {
   switch (state.status) {
+    case "idle":
+      return <p className="text-text-muted">아직 담은 단어가 없어요. 글을 붙여넣어 보세요!</p>;
+    case "error":
+      return <ErrorNotice>{state.message}</ErrorNotice>;
     case "requestError":
       return <RequestErrorNotice onRetry={onRetry} />;
+    case "rateLimited":
+      return <RateLimitNotice onShowDemo={onShowDemo} />;
+    case "busy":
+      return <BusyNotice onRetry={onRetry} />;
     case "empty":
       return (
         <>
@@ -69,7 +79,10 @@ function ResultContent({
     case "loading":
       return (
         <>
-          <GenerateStatus state={state} />
+          <p className="text-text-muted flex items-center gap-2">
+            <Spinner />
+            단어를 싹싹 쓸어 담는 중이에요…
+          </p>
           <CardGrid>
             {Array.from({ length: SKELETON_COUNT }, (_, index) => (
               <li key={index}>
@@ -89,7 +102,5 @@ function ResultContent({
           <CardResult key={state.cardSet.id} cardSet={state.cardSet} />
         </>
       );
-    default:
-      return <GenerateStatus state={state} />;
   }
 }
