@@ -75,4 +75,5 @@ AI 에이전트용 디자인 규칙. 어떤 장을 읽을지는 `AGENTS.md`를 �
 - 텍스트 대비는 WCAG AA 이상을 지킨다.
   - 흰 배경(`surface`, `bg`) 위의 강조 텍스트는 `primary-strong`을 쓴다.
   - `primary` 배경 위 본문은 `surface`(5.4:1)를 쓰고, 보조 텍스트는 `primary-soft`(4.6:1)까지만 쓴다. 그보다 옅은 색이나 투명도(`/70` 등)는 쓰지 않는다.
+  - `primary` 배경 위 배지는 `bg-primary-strong text-surface`(8:1)를 쓴다. 반투명 배경을 겹쳐 쓰지 않는다.
   - `primary` 색을 바꾸면 위 대비를 다시 확인한다.
