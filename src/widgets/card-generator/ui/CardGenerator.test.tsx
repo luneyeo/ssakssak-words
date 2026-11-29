@@ -259,7 +259,9 @@ describe("에러", () => {
     );
     const user = await submitText();
 
-    expect(await screen.findByRole("alert")).toHaveAccessibleName("오늘 담을 수 있는 양을 다 썼어요");
+    expect(await screen.findByRole("alert")).toHaveAccessibleName(
+      "오늘 담을 수 있는 양을 다 썼어요",
+    );
     await user.click(screen.getByRole("button", { name: "예시 글로 체험하기" }));
 
     await waitForSuccessMessage(5);
