@@ -5,7 +5,7 @@ import { HeaderAction } from "@/widgets/site-header/ui/HeaderAction";
 
 export function SiteHeader() {
   return (
-    <header className="flex items-center justify-between gap-4">
+    <header className="flex items-center justify-between gap-4 mt-8">
       <Link href="/" className={"rounded-control flex items-center gap-2.5"}>
         <span
           aria-hidden="true"
