@@ -8,6 +8,7 @@ import {
   readRawCardSets,
   saveCardSet,
 } from "@/entities/word-card/model/savedCardSets";
+import { TOAST_AUTO_CLOSE_MS } from "@/shared/ui/Toast";
 
 const [SHORT, IDIOM] = DEMO_ARTICLES.map(({ cardSet }) => cardSet);
 const GERMAN = { ...SHORT, id: "german", title: "Guten Morgen", language: "독일어", isDemo: false };
@@ -22,6 +23,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  jest.useRealTimers();
   jest.restoreAllMocks();
 });
 
@@ -142,6 +144,21 @@ describe("SavedCardSets", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
   });
 
+  it("지운 안내 토스트는 잠시 뒤 저절로 닫는다", async () => {
+    jest.useFakeTimers();
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    saveCardSet(SHORT);
+    render(<SavedCardSets />);
+
+    await user.click(screen.getByRole("button", { name: `${SHORT.title} 삭제` }));
+    expect(screen.getByRole("status")).toHaveTextContent("카드를 지웠어요");
+
+    act(() => {
+      jest.advanceTimersByTime(TOAST_AUTO_CLOSE_MS);
+    });
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
   it("취소하면 지우지 않는다", async () => {
     const user = userEvent.setup();
     confirmMock.mockReturnValue(false);
@@ -154,8 +171,9 @@ describe("SavedCardSets", () => {
     expect(parseCardSets(readRawCardSets())).toEqual([SHORT]);
   });
 
-  it("지우지 못하면 안내하고 목록을 남겨 둔다", async () => {
-    const user = userEvent.setup();
+  it("지우지 못하면 닫을 때까지 안내하고 목록을 남겨 둔다", async () => {
+    jest.useFakeTimers();
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     saveCardSet(SHORT);
     render(<SavedCardSets />);
     jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
@@ -163,9 +181,16 @@ describe("SavedCardSets", () => {
     });
 
     await user.click(screen.getByRole("button", { name: `${SHORT.title} 삭제` }));
+    act(() => {
+      jest.advanceTimersByTime(TOAST_AUTO_CLOSE_MS);
+    });
 
-    expect(screen.getByRole("status")).toHaveTextContent("앗, 카드를 지우지 못했어요");
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent("앗, 카드를 지우지 못했어요");
     expect(screen.getAllByRole("article")).toHaveLength(1);
+
+    await user.click(within(status).getByRole("button", { name: "닫기" }));
+    expect(status).toBeEmptyDOMElement();
   });
 
   it("다른 곳에서 저장하면 바로 반영한다", () => {

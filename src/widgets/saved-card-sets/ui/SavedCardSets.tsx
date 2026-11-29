@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { useSavedCards } from "@/entities/word-card/model/useSavedCards";
 import { useDeleteCardSet } from "@/features/delete-card-set/model/useDeleteCardSet";
 import { Tabs } from "@/shared/ui/Tabs";
+import { Toast } from "@/shared/ui/Toast";
 import { useLanguageFilter } from "@/widgets/saved-card-sets/model/useLanguageFilter";
 import { CardsHero } from "@/widgets/saved-card-sets/ui/CardsHero";
 import { SavedCardSetItem } from "@/widgets/saved-card-sets/ui/SavedCardSetItem";
@@ -13,17 +14,14 @@ export function SavedCardSets() {
   const { cardSets, isLoaded } = useSavedCards();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const { tabItems, activeLanguage, selectLanguage, visibleCardSets } = useLanguageFilter(cardSets);
-  const { message, deleteWithConfirm } = useDeleteCardSet({
+  const { toast, closeToast, deleteWithConfirm } = useDeleteCardSet({
     onDeleted: () => headingRef.current?.focus(),
   });
 
   return (
     <div className="flex flex-col">
       <CardsHero cards={cardSets} headingRef={headingRef} />
-      {/* TODO StatusNotice 활용해서 삭제 안내 컴포넌트 생성하기 */}
-      <p role="status" className="text-text-muted empty:hidden">
-        {message}
-      </p>
+      <Toast toast={toast} onClose={closeToast} />
 
       {isLoaded && cardSets.length === 0 && (
         <p className="text-text-muted">아직 담은 단어가 없어요. 글을 붙여넣어 보세요!</p>
