@@ -21,15 +21,20 @@ export function useFocusAfterDelete(
     };
   }
 
-  function focusAfterDelete(deletedId: string) {
-    // 지우기 전 목록 기준으로 이웃을 고른다. 다음 세트가 없으면 이전 세트를 고른다
-    const index = visibleCardSets.findIndex(({ id }) => id === deletedId);
-    const neighbor = visibleCardSets[index + 1] ?? visibleCardSets[index - 1];
-    const target = neighbor && toggleRefs.current.get(neighbor.id);
+  // 지우지 못한 세트는 남아 있으므로, 실패 안내를 닫으면 이 함수로 그 세트의 제목으로 돌아간다
+  function focusCardSet(id: string | undefined) {
+    const target = id && toggleRefs.current.get(id);
 
     if (target) target.focus();
     else headingRef.current?.focus();
   }
 
-  return { setToggleRef, focusAfterDelete };
+  function focusAfterDelete(deletedId: string) {
+    // 지우기 전 목록 기준으로 이웃을 고른다. 다음 세트가 없으면 이전 세트를 고른다
+    const index = visibleCardSets.findIndex(({ id }) => id === deletedId);
+    const neighbor = visibleCardSets[index + 1] ?? visibleCardSets[index - 1];
+    focusCardSet(neighbor?.id);
+  }
+
+  return { setToggleRef, focusAfterDelete, focusCardSet };
 }
